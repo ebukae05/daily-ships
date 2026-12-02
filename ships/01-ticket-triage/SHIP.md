@@ -1,0 +1,76 @@
+# Ship 01: Support ticket triage
+
+Date: 2026-12-02
+Time spent: __ hrs
+
+## 0. Source (the real problem)
+**Business source:** Case study, Aderant (AWS customer story)
+https://www.zenml.io/llmops-database/governed-ai-ticket-triage-and-operational-knowledge-enrichment
+**The problem it states (one line, their words):** "Engineer teams spent too much time trying to understand and process tickets, understand client environments, find relevant runbooks and queue tickets"
+**Numbers it gives (cost, volume, % failing):**
+15-25 minutes per ticket trying to understand the ticket, client environment,picking the team, searching old environments and queueing the ticket
+
+268 clients to keep track of
+38-person team
+**What they tried, if mentioned:**
+not mentioned
+
+## 1. Write BEFORE any code or AI (15 min)
+
+**Customer:** who exactly (support operations lead, Sierra Ops)
+**Pain, in their words:** "engineers going through tickets by hand, 15-25 minutes per ticket"
+**How often / what it costs:** e.g. "15-25 minutes per ticket which causes 8-14 hours of engineering time per week"
+**Data path:** support tickets -> my triage script -> JSON{category, urgency, reason} -> routed to the team's queue
+**Decision point:** the tool supports or replaces the human triage process
+**First release (in):**
+- 20 given tickets will get classified into a category and an urgency with reason and return valid json
+**Not in this release (out):**
+- route tickets to the team's queue
+- go into legacy environments
+**Acceptance criteria (how I'll know it works):**
+- Format: 100% of outputs are valid JSON matching the schema (enums only)
+- Category accuracy: ≥ 90% (18/20). A misroute causes a delay, not an outage; no human review step yet, so the model must carry it alone.
+- Urgency accuracy overall: ≥ 95% (19/20)
+- Urgent tickets caught: 100% (0 false negatives)
+**My approach (no AI, my own idea):**
+- Input: one support ticket (text). Output: JSON {"ticket_id", "reason", "category", "urgency"}.
+  Reason comes first so the model explains before it labels.
+- Categories: [FILL IN: your 4 categories + one line on what each means].
+  Urgency: [FILL IN: e.g. low / medium / high]. Both defined in the prompt and
+  enforced as enums in the schema.
+- Format: use the provider's native structured outputs (constrained decoding) +
+  a Pydantic model to validate. Check stop_reason; set max_tokens with room.
+- Correctness: 20 hand-labeled tickets in evals/cases.jsonl (incl. 5 tricky ones).
+  score.py compares model output to my labels: valid-JSON rate, category accuracy,
+  urgency accuracy, urgent recall. Prints every miss.
+- When it's wrong or unsure: today, log and read every miss to find patterns.
+  Later: confidence threshold that sends unsure tickets to a human (like Aderant).
+
+## 2. AI help for coming up with the idea
+Circle one. This is about the idea, not the code.
+- 0: my idea, no AI help
+- 1: AI gave hints, I chose the approach
+- 2: discussed options with AI, then I chose
+- 3: AI proposed the approach
+
+Notes on what I asked AI and why:
+
+## 3. Eval
+**Eval set:** __ cases (where they came from)
+**Metric:**
+**Baseline score:** __
+**Changes (one at a time):**
+| Change | Score | Keep or revert |
+| --- | --- | --- |
+| | | |
+**Final score:** __
+
+## 4. Ship
+**How to run it:** (exact commands, from a fresh clone)
+**Demo / link:**
+**What broke and how I fixed it:**
+
+## 5. Plain-language summary for a manager (5 sentences max)
+What problem, what it does, how well it works (the number), one trade-off, what's next.
+
+## 6. Tomorrow I'll do better at:
