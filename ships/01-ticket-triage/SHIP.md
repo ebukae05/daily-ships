@@ -35,9 +35,18 @@ not mentioned
 **My approach (no AI, my own idea):**
 - Input: one support ticket (text). Output: JSON {"ticket_id", "reason", "category", "urgency"}.
   Reason comes first so the model explains before it labels.
-- Categories: [FILL IN: your 4 categories + one line on what each means].
-  Urgency: [FILL IN: e.g. low / medium / high]. Both defined in the prompt and
-  enforced as enums in the schema.
+- - Categories (defined in the prompt, enforced as enums):
+  - security: unauthorized access, data exposure, suspicious activity, vulnerability reports
+  - data_reporting: data in the product is wrong, missing, or duplicated (reports, dashboards, exports, imports)
+  - how_to: questions about using or configuring the product; nothing is broken
+  - bug_outage: the software itself misbehaves: errors, crashes, login failures, pages down, slow
+  Boundary rules:
+  - Data values correct but displayed wrong → bug_outage
+  - Requests for security documents (SOC 2, encryption info) → how_to (nothing is wrong)
+- Urgency (by impact, not by category):
+  - high: a client is down or many users are blocked; active breach; data loss. Act now.
+  - medium: one feature or user blocked with a workaround; vulnerability report; wrong data. Fix same day.
+  - low: questions, cosmetic issues, requests. No one is blocked.
 - Format: use the provider's native structured outputs (constrained decoding) +
   a Pydantic model to validate. Check stop_reason; set max_tokens with room.
 - Correctness: 20 hand-labeled tickets in evals/cases.jsonl (incl. 5 tricky ones).

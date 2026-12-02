@@ -1,0 +1,12 @@
+{"ticket_id": "t01", "ticket": "We can see another firm's client invoices and contact info in our dashboard. Also there are API keys we didn't create pulling data right now. Please help ASAP.", "category": "security", "urgency": "high"}
+{"ticket_id": "t02", "ticket": "Revenue dashboard shows $0 for every client and some payments are duplicated 10x. Our quarterly filing is due in 2 hours.", "category": "data_reporting", "urgency": "high"}
+{"ticket_id": "t03", "ticket": "We're migrating to your platform tonight and the cutover is stuck. How do we map our custom matter fields? Our whole team can't work until this is done.", "category": "how_to", "urgency": "high"}
+{"ticket_id": "t04", "ticket": "Nobody at our firm can log in. We get 502 Bad Gateway. Whole office is down.", "category": "bug_outage", "urgency": "high"}
+{"ticket_id": "t05", "ticket": "Saw a login attempt from Russia in our audit log last night. 2FA blocked it. Can you help us check our SSO settings and reset sessions to be safe?", "category": "security", "urgency": "medium"}
+{"ticket_id": "t06", "ticket": "Weekly billable hours report is missing the last 2 days of time entries. Need it fixed before Thursday's partner meeting. Invoices look fine.", "category": "data_reporting", "urgency": "medium"}
+{"ticket_id": "t07", "ticket": "We're onboarding our litigation team Monday. How do we set up custom roles so paralegals can't see billing rates?", "category": "how_to", "urgency": "low"}
+{"ticket_id": "t08", "ticket": "Export to PDF on the matter summary page keeps timing out. CSV export works so we're getting by, but it's annoying.", "category": "bug_outage", "urgency": "medium"}
+{"ticket_id": "t09", "ticket": "Our compliance team is doing vendor review next month. Can you send your SOC 2 report and info on how client data is encrypted?", "category": "how_to", "urgency": "low"}
+{"ticket_id": "t10", "ticket": "Realization rates on the annual report show 1 decimal instead of 2. Numbers are right, just looks off.", "category": "bug_outage", "urgency": "low"}
+{"ticket_id": "t11", "ticket": "Are there keyboard shortcuts for switching between matters? Also, any plans for an Outlook integration?", "category": "how_to", "urgency": "low"}
+{"ticket_id": "t12", "ticket": "Dark mode keeps resetting to light after I clear my cache. Not a big deal.", "category": "bug_outage", "urgency": "low"}
