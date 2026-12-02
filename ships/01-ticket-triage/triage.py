@@ -32,7 +32,9 @@ Boundary rules:
 Urgency (judge by impact, not by category):
 - high: a client is down or many users are blocked; active breach; data loss. Act now.
 - medium: one feature or user blocked with a workaround; vulnerability report; wrong data. Fix same day.
-- low: questions, cosmetic issues, requests. No one is blocked."""
+- low: questions, cosmetic issues, requests. No one is blocked, how_to questions are low unless a whole team is blocked right now; for how_to
+tickets, a deadline alone does not raise urgency. This does not apply to security:
+an unrecognized sign-in is at least medium."""
 
 
 class Triage(BaseModel):

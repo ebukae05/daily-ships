@@ -65,21 +65,33 @@ Circle one. This is about the idea, not the code.
 Notes on what I asked AI and why:
 
 ## 3. Eval
-**Eval set:** __ cases (where they came from)
-**Metric:**
-**Baseline score:** __
+**Eval set:** 20 cases (handwritten)
+**Metric:** valid-JSON rate, category accuracy, urgency accuracy, urgent recall
+**Baseline score:** 
+Valid 20/20, Category 20/20, Urgency 17/20, Urgent caught 7/7.
+After fixing 2 labels that contradicted my own definitions (t16, t20): Urgency 19/20
+(only miss: t18).
 **Changes (one at a time):**
-| Change | Score | Keep or revert |
-| --- | --- | --- |
-| | | |
-**Final score:** __
+| Added "how_to = low unless team blocked; deadline doesn't raise urgency" | 19/20 → 19/20 (t18 fixed, t20 broke; confirmed over 2 runs) | Revise |
+**Final score:** 
+Valid 20/20, Category 20/20, Urgency 19 to 20/20 depending on the
+run (t16 flips), Urgent caught 7/7. All 4 acceptance criteria pass on every run.
 
+**findings:**
+  t16 flips between medium and low across runs. My definitions conflict
+  ("wrong data" = medium vs "no one blocked" = low). Next time: decide which rule wins.
 ## 4. Ship
-**How to run it:** (exact commands, from a fresh clone)
-**Demo / link:**
+**How to run it:**
+pip install anthropic pydantic python-dotenv
+add ANTHROPIC_API_KEY to .env
+python ships/01-ticket-triage/triage.py
+python ships/01-ticket-triage/score.py
+**Demo / link:**https://github.com/ebukae05/daily-ships
 **What broke and how I fixed it:**
+invalid API key, i had to delete the key out of the systems env variables
 
 ## 5. Plain-language summary for a manager (5 sentences max)
-What problem, what it does, how well it works (the number), one trade-off, what's next.
+Engineers spend about 15 to 25 minutes per ticket figuring out what it is and who should handle it, which costs about 9 to 17 engineering hours a week. I built an AI tool that assigns each ticket to a team and an urgency level, with a short reason. On 20 test tickets, it sorted all of them to the right team, flagged every urgent ticket, and got the urgency level right on 19 to 20, depending on the run. The trade-off: one borderline ticket flips between medium and low because two of our urgency rules conflict, so we need to decide which rule wins. Next, I'd test it on real tickets and add a confidence threshold so unsure tickets go to a human.
 
 ## 6. Tomorrow I'll do better at:
+Start the ship at 9:00 before anything else, and set a 2.5-hour timer. If a setup problem takes more than 20 minutes, ask for help instead of grinding.
